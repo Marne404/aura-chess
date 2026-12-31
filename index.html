@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Aura Chess</title>
+<style>
+@font-face{font-family:"Black Ops One";src:url(fonts/blackopsone.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:"Bowlby One";src:url(fonts/bowlbyone.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:"Bungee";src:url(fonts/bungee.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:"Cinzel";src:url(fonts/cinzel.ttf);font-weight:400 900;font-display:swap}
+
+  html,body{margin:0;height:100%;background:#0c0b12;overflow:hidden;font-family:system-ui,sans-serif;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #edit{z-index:3;opacity:0;pointer-events:none;transition:opacity .34s;background:#000}
+  #edit.on{opacity:1;pointer-events:auto;transition:opacity .06s}
+  .ui{position:fixed;display:flex;gap:8px;z-index:2}
+  #top{position:fixed;left:0;right:0;top:0;z-index:2;text-align:center;padding:max(8px,env(safe-area-inset-top)) 8px 0;pointer-events:none}
+  #tabs{display:inline-flex;gap:6px;pointer-events:auto}
+  #title{font-weight:800;font-size:17px;margin-top:8px;text-shadow:0 2px 6px #000}
+  #line{font-size:14px;opacity:.8;margin-top:2px;text-shadow:0 2px 6px #000;min-height:18px}
+  #bottom{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px}
+  #actions,#settings{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  #settings button{font-size:12px;padding:6px 10px;opacity:.75}
+  #top,#bottom{transition:opacity .2s}
+  body.cut #top,body.cut #bottom{opacity:0;pointer-events:none}
+  body.cut #tabs{pointer-events:none}
+  body.shout #title,body.shout #line{opacity:0}
+  button{font:600 14px system-ui,sans-serif;color:#fff;background:#ffffff1c;border:1px solid #ffffff30;border-radius:10px;padding:9px 13px;cursor:pointer}
+  button.on{background:#7c3aed}
+  button.strong{background:#a3e635;color:#111;border:0}
+  #promo{position:fixed;inset:0;z-index:3;display:flex;gap:10px;align-items:center;justify-content:center;background:#0009}
+  #promo[hidden]{display:none}
+  #promo canvas{position:static;width:64px;height:64px}
+  #promo button{background:#e9e7f5;padding:6px}
+  #about{position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:#000a}
+  #about[hidden]{display:none}
+  #about div{background:#1a1826;border-radius:14px;padding:20px 24px;max-width:330px;font-size:14px;line-height:1.5}
+  #about a{color:#a3e635}
+  #start{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#0c0b12ee}
+  #start h1{font:italic 900 clamp(34px,9vw,70px) system-ui,sans-serif;margin:0;letter-spacing:-1px}
+  #start button{font-size:22px;background:#a3e635;color:#111;border:0;padding:16px 42px}
+  #start p{opacity:.65;font-size:14px;margin:4px}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="top">
+  <div id="tabs">
+    <button data-mode="daily">Daily</button>
+    <button data-mode="training">Training</button>
+    <button data-mode="bot">Play Bot</button>
+  </div>
+  <div id="title"></div>
+  <div id="line"></div>
+</div>
+<div id="bottom">
+  <div id="actions"></div>
+  <div id="settings"><button id="calm">Reduce flashes</button><button id="mute">Mute</button><button id="credits">Credits</button></div>
+</div>
+<div id="promo" hidden></div>
+<div id="about" hidden><div>
+  <b>Aura Chess</b>
+  <p>Chess pieces by Colin M.L. Burnett (BSD). 3D with three.js (MIT).<br>Puzzles and opening names from Lichess (CC0).<br>Fonts under the SIL Open Font License.</p>
+  <p><a href="licenses.txt" target="_blank" rel="noopener">All licenses</a></p>
+  <button id="aboutClose">Close</button>
+</div></div>
+<div id="start">
+  <h1>AURA CHESS</h1>
+  <p>Daily puzzles, training and bots at your level.</p>
+  <button id="go">Start</button>
+  <p>Sound on.</p>
+</div>
+<script src="pieces.js?v=b27f230a"></script>
+<script src="puzzles.js?v=b27f230a"></script>
+<script src="rules.js?v=b27f230a"></script>
+<script src="mates.js?v=b27f230a"></script>
+<script src="edits.js?v=b27f230a"></script>
+<script src="fx.js?v=b27f230a"></script>
+<script src="marks.js?v=b27f230a"></script>
+<script>window.BOARD_FX = {};</script>
+<script src="brilliant.js?v=b27f230a"></script>
+<script src="tricky.js?v=b27f230a"></script>
+<script src="cutscene.js?v=b27f230a"></script>
+<script src="game.js?v=b27f230a"></script>
+</body>
+</html>
